@@ -14,7 +14,7 @@ const students = [
 ];
 
 const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
-const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
 
 function SectionTitle({ index, title }: { index: string; title: string }) {
   return <div><span className="text-xs text-neutral-600">{index}</span><h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-[28px]">{title}</h2></div>;

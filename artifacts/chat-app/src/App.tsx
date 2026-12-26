@@ -14,6 +14,8 @@ import QuestionsHubPage from "@/pages/questions-hub";
 import SectionPage from "@/pages/section-page";
 import HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
+import CreativeWritingPage from "@/pages/creative-writing";
+import IndividualWritingPage from "@/pages/individual-writing";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
@@ -31,6 +33,8 @@ function AppRoutes() {
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/creative-writing" component={CreativeWritingPage} />
+        <Route path="/creative-writing/:slug" component={IndividualWritingPage} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
         <Route path="/questions" component={QuestionsHubPage} />
         <Route path="/questions/:section" component={SectionPage} />
@@ -48,7 +52,7 @@ function Router() {
     catch { return false; }
   });
 
-  if (location === "/" || location === "/about") {
+  if (location === "/" || location === "/about" || location === "/creative-writing" || location.startsWith("/creative-writing/")) {
     return <AppRoutes />;
   }
 
