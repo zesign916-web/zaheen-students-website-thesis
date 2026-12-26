@@ -20,6 +20,7 @@ import LiteraryCriticismPage from "@/pages/literary-criticism";
 import StudentDashboardPage from "@/pages/student-dashboard";
 import WritingSubmissionPage from "@/pages/writing-submission";
 import ContactPage from "@/pages/contact";
+import SearchPage from "@/pages/search";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
@@ -42,6 +43,7 @@ function AppRoutes() {
         <Route path="/creative-writing/:slug" component={IndividualWritingPage} />
         <Route path="/literary-criticism" component={LiteraryCriticismPage} />
         <Route path="/contact" component={ContactPage} />
+        <Route path="/search" component={SearchPage} />
         <Route path="/student-portal" component={StudentDashboardPage} />
         <Route path="/student-portal/submit" component={WritingSubmissionPage} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
@@ -66,7 +68,7 @@ function Router() {
     return user ? <AppRoutes /> : <LoginPage />;
   }
 
-  if (location === "/" || location === "/about" || location === "/login" || location === "/contact" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
+  if (location === "/" || location === "/about" || location === "/login" || location === "/contact" || location === "/search" || location.startsWith("/search?") || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
     return <AppRoutes />;
   }
 
