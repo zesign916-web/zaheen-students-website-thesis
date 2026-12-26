@@ -17,6 +17,7 @@ import AboutPage from "@/pages/about";
 import CreativeWritingPage from "@/pages/creative-writing";
 import IndividualWritingPage from "@/pages/individual-writing";
 import LiteraryCriticismPage from "@/pages/literary-criticism";
+import StudentDashboardPage from "@/pages/student-dashboard";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
@@ -38,6 +39,7 @@ function AppRoutes() {
         <Route path="/creative-writing" component={CreativeWritingPage} />
         <Route path="/creative-writing/:slug" component={IndividualWritingPage} />
         <Route path="/literary-criticism" component={LiteraryCriticismPage} />
+        <Route path="/student-portal" component={StudentDashboardPage} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
         <Route path="/questions" component={QuestionsHubPage} />
         <Route path="/questions/:section" component={SectionPage} />
@@ -54,6 +56,11 @@ function Router() {
     try { return localStorage.getItem("zei_onboarding_complete") === "true"; }
     catch { return false; }
   });
+
+  if (location === "/student-portal") {
+    if (isLoading) return <Preloader />;
+    return user ? <AppRoutes /> : <LoginPage />;
+  }
 
   if (location === "/" || location === "/about" || location === "/login" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
     return <AppRoutes />;

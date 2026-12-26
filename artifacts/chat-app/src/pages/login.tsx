@@ -1,4 +1,5 @@
 import { useState, FormEvent } from "react";
+import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { brandAsset } from "@/lib/brand-assets";
 import { Button } from "@/components/ui/button";
@@ -721,6 +722,7 @@ function LoginScreen({ onBack, onSuccess, t }: {
 // ─── Root Export ───────────────────────────────────────────────────────────────
 export default function LoginPage() {
   const { login } = useAuth();
+  const [, setLocation] = useLocation();
   const { t, language, setLanguage } = useLanguage();
   const [screen, setScreen] = useState<Screen>("register");
   const [screenDir, setScreenDir] = useState<"fwd" | "bwd">("fwd");
@@ -751,7 +753,10 @@ export default function LoginPage() {
   if (pendingUser) {
     return (
       <PostLoginPreloader
-        onComplete={() => login(pendingUser as Parameters<typeof login>[0])}
+        onComplete={() => {
+          login(pendingUser as Parameters<typeof login>[0]);
+          setLocation("/student-portal");
+        }}
       />
     );
   }
