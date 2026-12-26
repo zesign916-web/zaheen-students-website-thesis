@@ -1,64 +1,29 @@
 import { Link } from "wouter";
-import { TypewriterHeading } from "@/components/typewriter-heading";
-import { TypeOnceText } from "@/components/type-once-text";
-import { BrandImage } from "@/components/brand-image";
+import { useState } from "react";
+
+const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
+const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+
+function SectionLabel({ children }: { children: string }) {
+  return <span className="font-mono text-xs tracking-wide text-neutral-600">{children}</span>;
+}
+
+function Wireframe({ children, className = "" }: { children: string; className?: string }) {
+  return <div className={`wire-img flex items-center justify-center border border-neutral-400 bg-neutral-200 ${className}`}><span className="border border-neutral-400 bg-white px-2 py-1 font-mono text-xs text-neutral-600">{children}</span></div>;
+}
 
 export default function AboutPage() {
-  return (
-    <main className="site-page min-h-screen bg-white text-neutral-950">
-      <header className="site-header mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
-        <Link href="/" className="brand-link flex items-center gap-3" aria-label="Zaheen Student home">
-          <BrandImage filename="zei-wordmark.png" alt="Zaheen Student" className="h-12 w-auto object-contain" width={220} height={48} />
-        </Link>
-        <nav aria-label="Main navigation" className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/" className="text-neutral-500 transition-colors hover:text-neutral-900"><TypeOnceText text="Home" /></Link>
-          <Link href="/about" className="text-neutral-900"><TypeOnceText text="About Us" delay={120} /></Link>
-        </nav>
-      </header>
-      <div className="mx-auto max-w-5xl px-6 pb-24 sm:px-10">
-        <section className="about-hero py-14 text-center sm:py-20">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-neutral-500"><TypeOnceText text="About Zaheen Student" delay={300} /></p>
-          <h1 className="about-heading mx-auto min-h-[2.2em] max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:min-h-[1.25em] sm:text-6xl" aria-label="An Initiative for the Future of Education.">
-            <span aria-hidden="true"><TypewriterHeading text="An Initiative for the Future of Education." typingDuration={5000} /></span>
-          </h1>
-          <p className="hero-description mx-auto mt-7 max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8"><TypeOnceText text="Making artificial intelligence more accessible, responsible, and useful for students." delay={550} /></p>
-        </section>
-
-        <section className="about-content border-t border-neutral-200 py-12 sm:py-14">
-          <h2 className="text-2xl font-semibold tracking-tight"><TypeOnceText text="About the Project" /></h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-7 text-neutral-600">
-            <p><TypeOnceText text="Zaheen Student is an educational technology initiative developed to explore the responsible and ethical integration of artificial intelligence into education." delay={250} /></p>
-            <p><TypeOnceText text="The project aims to provide students with accessible AI-powered tools that support learning, understanding, research, and academic development." delay={500} /></p>
-            <p><TypeOnceText text="Rather than encouraging students to depend blindly on AI, the initiative promotes its responsible use as an educational assistant." delay={750} /></p>
-            <p><TypeOnceText text="The long-term vision is to develop a comprehensive educational ecosystem where students can access useful digital tools and learning resources in one place." delay={1000} /></p>
-          </div>
-        </section>
-
-        <section className="about-content grid gap-10 border-t border-neutral-200 py-12 sm:grid-cols-2 sm:py-14">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500"><TypeOnceText text="Created by" delay={250} /></p>
-            <h2 className="mt-3 text-xl font-semibold"><TypeOnceText text="Faisal Sajjad" delay={450} /></h2>
-            <p className="mt-3 text-sm leading-6 text-neutral-600"><TypeOnceText text="Student at Government College Lahore. Studying B.S. English Literature." delay={650} /></p>
-            <p className="mt-3 text-sm leading-6 text-neutral-600"><TypeOnceText text="The project represents an independent effort to make educational technology more accessible and meaningful for students." delay={950} /></p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500"><TypeOnceText text="Academic supervision" delay={400} /></p>
-            <h2 className="mt-3 text-xl font-semibold"><TypeOnceText text="Ma'am Sumbal Maqsood" delay={600} /></h2>
-            <div className="mt-4 rounded-lg border border-dashed border-neutral-300 px-5 py-6 text-sm leading-6 text-neutral-500"><TypeOnceText text="Academic profile and professional information may be added here." delay={800} /></div>
-          </div>
-        </section>
-
-        <section className="about-content border-t border-neutral-200 py-12 sm:py-14">
-          <h2 className="text-2xl font-semibold tracking-tight"><TypeOnceText text="Responsible AI. Ethical Learning." delay={200} /></h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-7 text-neutral-600">
-            <p><TypeOnceText text="Zaheen Student AI is designed exclusively for educational purposes. Its primary objective is to assist students in understanding academic concepts, exploring ideas, conducting educational research, and improving their learning experience." delay={400} /></p>
-            <p><TypeOnceText text="The platform does not intend to facilitate academic dishonesty, examination cheating, plagiarism, or the submission of AI-generated work as a student's independent effort." delay={650} /></p>
-            <p><TypeOnceText text="AI tools are intended to support learning rather than replace independent thinking, academic effort, or human judgement. The platform operates under an educational framework that prioritises responsible AI usage, academic integrity, and ethical learning practices." delay={900} /></p>
-            <p><TypeOnceText text="Users should independently verify important information generated by AI, as AI systems can occasionally produce inaccurate or incomplete responses." delay={1150} /></p>
-          </div>
-          <aside className="mt-8 rounded-lg border border-neutral-200 bg-neutral-50 px-5 py-4 text-sm leading-6 text-neutral-600"><TypeOnceText text="Zaheen Student is an ongoing educational technology initiative. Its tools, features, and policies are continuously being developed and refined." delay={1400} /></aside>
-        </section>
-      </div>
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <div className="min-h-screen bg-white text-neutral-900">
+    <div className="flex items-center justify-between border-b border-neutral-400 bg-neutral-200 px-6 py-1 font-mono text-[10px] tracking-wide text-neutral-600"><span>WIREFRAME // PAGE 02: ABOUT US (PUBLIC)</span><span className="hidden sm:inline">INSTITUTIONAL OVERVIEW</span></div>
+    <header className="sticky top-0 z-30 border-b border-neutral-400 bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6"><Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Zaheen Student home"><span className="flex h-9 w-9 items-center justify-center border border-neutral-400 bg-neutral-200 font-mono text-xs text-neutral-600">ZS</span><span className="flex flex-col"><strong className="text-lg leading-tight">Zaheen Student</strong><span className="hidden font-mono text-[10px] text-neutral-500 sm:block">[LOGO PLACEHOLDER]</span></span></Link><nav aria-label="Primary Navigation" className="hidden items-center gap-3 xl:flex">{navItems.map((item, i) => <Link key={item} href={navHref(item)} aria-current={i === 1 ? "page" : undefined} className={`whitespace-nowrap pb-1 text-[13px] font-semibold ${i === 1 ? "border-b-2 border-neutral-900 text-neutral-900" : "text-neutral-600 hover:text-neutral-900"}`}>{item}</Link>)}</nav><div className="flex shrink-0 items-center gap-2"><a href="#search" aria-label="Search platform" className="flex items-center gap-1 border border-neutral-400 bg-neutral-100 px-2 py-1.5 text-sm font-semibold"><span aria-hidden="true">⌕</span><span className="hidden sm:inline">Search</span></a><Link href="/login" className="whitespace-nowrap border border-neutral-800 bg-neutral-800 px-2 py-2 text-xs font-semibold text-white sm:px-4 sm:text-[13px]">Login / Register</Link><button type="button" aria-label="Toggle navigation menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="border border-neutral-400 bg-neutral-100 p-2 xl:hidden">☰</button></div></div>{menuOpen && <nav aria-label="Mobile Navigation" className="flex flex-col gap-2 border-t border-neutral-400 bg-neutral-50 px-6 py-4 xl:hidden">{navItems.map((item, i) => <Link key={item} href={navHref(item)} onClick={() => setMenuOpen(false)} className={`border-l-2 py-1 pl-2 text-sm font-semibold ${i === 1 ? "border-neutral-900" : "border-transparent text-neutral-600"}`}>{item}</Link>)}</nav>}</header>
+    <main>
+      <section className="border-b border-neutral-400 bg-neutral-50 py-12"><div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12"><div className="flex flex-col gap-2 lg:col-span-8"><SectionLabel>01 // PLATFORM INTRODUCTION</SectionLabel><h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">About Zaheen Student</h1><p className="max-w-prose text-base leading-6 text-neutral-600">Zaheen Student is an academic digital ecosystem dedicated to cultivating student literary expression, rigorous critical inquiry, and structured mentorship between learners and faculty.</p></div><div className="lg:col-span-4"><Wireframe className="h-44">[ Platform Overview Image ]</Wireframe></div></div></section>
+      <section className="border-b border-neutral-400 py-12"><div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-2">{[["02A // VISION", "Our Vision", "To establish an accessible, peer-respected digital archive where student voices in creative literature and critical scholarship are nurtured with academic rigor."], ["02B // MISSION", "Our Mission", "To bridge classroom instruction and independent publishing through guided editorial review, open literary resources, and ethical AI-assisted study tools."]].map(([label, title, copy]) => <article key={title} className="flex flex-col gap-2 border border-neutral-400 bg-neutral-50 p-6"><SectionLabel>{label}</SectionLabel><h2 className="text-xl font-semibold">{title}</h2><p className="text-sm leading-5 text-neutral-600">{copy}</p></article>)}</div></section>
+      <section className="border-b border-neutral-400 bg-neutral-50 py-12"><div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2"><section className="flex flex-col gap-3"><SectionLabel>03 // PROJECT OBJECTIVES</SectionLabel><h2 className="text-xl font-semibold">Project Objectives</h2><div className="divide-y divide-neutral-300 border border-neutral-400 bg-white">{["1. Provide a structured publishing pipeline for student writers.", "2. Encourage critical reading and literary theory application.", "3. Centralize academic writing and research methodology guides.", "4. Integrate responsible AI tutoring via ZaheenStudent.ai."].map(text => <p key={text} className="p-4 text-sm">{text}</p>)}</div></section><section className="flex flex-col gap-3"><SectionLabel>04 // ACADEMIC PURPOSE</SectionLabel><h2 className="text-xl font-semibold">Academic Purpose</h2><div className="flex flex-col gap-2 border border-neutral-400 bg-white p-5"><p className="text-sm leading-5 text-neutral-600">Unlike informal social blogs, Zaheen Student operates as an academic journal and workshop. Submissions follow editorial standards, undergo teacher review, and connect directly to curriculum study materials.</p><div className="border border-dashed border-neutral-400 bg-neutral-50 p-4 font-mono text-xs leading-4 text-neutral-500">[ WORKFLOW DIAGRAM PLACEHOLDER: Draft → Teacher Review → Revision → Publication ]</div></div></section></div></section>
+      <section className="border-b border-neutral-400 py-12"><div className="mx-auto max-w-7xl px-6"><SectionLabel>05 // PLATFORM ROLES</SectionLabel><h2 className="mb-5 mt-1 text-[28px] font-semibold">Role of Students and Teachers</h2><div className="grid gap-5 md:grid-cols-2">{[["Role of Students", ["Draft and submit creative writing and literary criticism.", "Track submission status and respond to teacher revision notes.", "Use Academic Guidance and ZaheenStudent.ai for research support."]], ["Role of Teachers & Faculty", ["Review, approve, reject, or request revisions on student work.", "Provide constructive academic feedback and editorial guidance.", "Curate study materials and moderate published content."]]].map(([title, items]) => <article key={title as string} className="border border-neutral-400 p-5"><h3 className="text-lg font-semibold">{title as string}</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-5 text-neutral-600">{(items as string[]).map(item => <li key={item}>{item}</li>)}</ul></article>)}</div></div></section>
+      <section className="bg-neutral-50 py-12"><div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12"><article className="flex flex-col gap-4 border border-neutral-400 bg-white p-6 sm:flex-row sm:items-start lg:col-span-8"><Wireframe className="h-32 w-32 shrink-0">[ Photo ]</Wireframe><div><SectionLabel>06 // CREATOR / FOUNDER PROFILE</SectionLabel><h2 className="text-xl font-semibold">Founder &amp; Academic Lead</h2><p className="mt-1 text-[13px] font-semibold text-neutral-600">Founder Name Placeholder · Department of English Literature</p><p className="mt-2 text-sm leading-5 text-neutral-600">Placeholder biography detailing academic background, motivation for launching Zaheen Student, and commitment to student literary mentorship.</p></div></article><article className="flex flex-col justify-between gap-5 border border-neutral-400 bg-white p-6 lg:col-span-4"><div><SectionLabel>07 // CONTACT INFORMATION</SectionLabel><h2 className="text-lg font-semibold">Get in Touch</h2><p className="mt-1 font-mono text-[10px] text-neutral-500">Email: editorial@zaheenstudent.edu</p><p className="mt-1 font-mono text-[10px] text-neutral-500">Office: Humanities Block, Room 12</p></div><a href="/#contact" className="bg-neutral-800 px-4 py-2 text-center text-[13px] font-semibold text-white">Go to Contact Us Page</a></article></div></section>
     </main>
-  );
+    <footer className="border-t border-neutral-400 bg-neutral-200 py-12"><div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-2 lg:grid-cols-4"><div className="flex flex-col gap-2"><strong className="text-lg">Zaheen Student</strong><p className="text-sm leading-5 text-neutral-600">An academic digital platform for student creative writing, literary criticism, teacher guidance, and AI-assisted study.</p></div><div className="flex flex-col gap-1"><strong className="mb-1 text-[13px]">Quick Navigation</strong><Link href="/" className="text-sm text-neutral-600">Home</Link><Link href="/about" className="text-sm text-neutral-600">About Us</Link><Link href="/AI" className="text-sm text-neutral-600">ZaheenStudent.ai</Link><a href="/#contact" className="text-sm text-neutral-600">Contact Us</a></div><div className="flex flex-col gap-1"><strong className="mb-1 text-[13px]">Academic Sections</strong><a href="/#creative-writing" className="text-sm text-neutral-600">Creative Writing</a><a href="/#literary-criticism" className="text-sm text-neutral-600">Literary Criticism</a><a href="/#academic-guidance" className="text-sm text-neutral-600">Academic Guidance</a></div><div className="flex flex-col gap-2"><strong className="text-[13px]">Contact &amp; Social</strong><p className="font-mono text-xs text-neutral-600">editorial@zaheenstudent.edu</p><div className="flex gap-1">{["FB", "X", "IG", "LI"].map(x => <span key={x} className="border border-neutral-400 bg-white px-1 font-mono text-xs">[{x}]</span>)}</div></div></div><div className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-neutral-400 px-6 pt-4 font-mono text-xs text-neutral-600"><span>© 2026 Zaheen Student Academic Platform. All rights reserved.</span><span>[ WIREFRAME FOOTER ]</span></div></footer>
+  </div>;
 }
