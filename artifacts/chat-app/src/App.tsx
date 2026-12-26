@@ -19,6 +19,7 @@ import IndividualWritingPage from "@/pages/individual-writing";
 import LiteraryCriticismPage from "@/pages/literary-criticism";
 import StudentDashboardPage from "@/pages/student-dashboard";
 import WritingSubmissionPage from "@/pages/writing-submission";
+import ContactPage from "@/pages/contact";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
@@ -40,6 +41,7 @@ function AppRoutes() {
         <Route path="/creative-writing" component={CreativeWritingPage} />
         <Route path="/creative-writing/:slug" component={IndividualWritingPage} />
         <Route path="/literary-criticism" component={LiteraryCriticismPage} />
+        <Route path="/contact" component={ContactPage} />
         <Route path="/student-portal" component={StudentDashboardPage} />
         <Route path="/student-portal/submit" component={WritingSubmissionPage} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
