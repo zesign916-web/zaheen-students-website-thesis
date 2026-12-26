@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PostLoginPreloader } from "@/components/post-login-preloader";
+import { StudentRegistration } from "@/components/student-registration";
 import { useLanguage } from "@/hooks/use-language";
 import type { Language } from "@/lib/translations";
 import { ArrowLeft, ArrowRight, User, Mail, Phone, Shield, ChevronDown, Eye, EyeOff } from "lucide-react";
@@ -785,10 +786,9 @@ export default function LoginPage() {
           )}
 
           {screen === "register" && (
-            <RegisterFlow
-              onBack={() => goScreen("welcome", "bwd")}
+            <StudentRegistration
+              onBack={() => goScreen("login", "bwd")}
               onSuccess={handleSuccess}
-              t={t as unknown as Record<string, string>}
             />
           )}
 
