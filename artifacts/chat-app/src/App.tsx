@@ -66,7 +66,7 @@ function Router() {
     return user ? <AppRoutes /> : <LoginPage />;
   }
 
-  if (location === "/" || location === "/about" || location === "/login" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
+  if (location === "/" || location === "/about" || location === "/login" || location === "/contact" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
     return <AppRoutes />;
   }
 
