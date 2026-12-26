@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
-const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
 
 export default function IndividualWritingPage() {
   const [comment, setComment] = useState("");

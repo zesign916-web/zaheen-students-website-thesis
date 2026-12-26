@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { useState } from "react";
 
 const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
-const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
 
 function SectionLabel({ children }: { children: string }) {
   return <span className="font-mono text-xs tracking-wide text-neutral-600">{children}</span>;
