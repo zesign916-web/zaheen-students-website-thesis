@@ -34,6 +34,7 @@ function AppRoutes() {
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/login" component={LoginPage} />
         <Route path="/creative-writing" component={CreativeWritingPage} />
         <Route path="/creative-writing/:slug" component={IndividualWritingPage} />
         <Route path="/literary-criticism" component={LiteraryCriticismPage} />
@@ -54,7 +55,7 @@ function Router() {
     catch { return false; }
   });
 
-  if (location === "/" || location === "/about" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
+  if (location === "/" || location === "/about" || location === "/login" || location === "/creative-writing" || location.startsWith("/creative-writing/") || location === "/literary-criticism") {
     return <AppRoutes />;
   }
 
