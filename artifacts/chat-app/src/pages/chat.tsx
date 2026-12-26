@@ -6,7 +6,7 @@ import { useListOpenaiConversations } from "@workspace/api-client-react";
 
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 520;
-const DEFAULT_SIDEBAR_WIDTH = 288;
+const DEFAULT_SIDEBAR_WIDTH = 256;
 
 export default function ChatPage() {
   const [activeConversationId, setActiveConversationId] = useState<number | null>(null);
@@ -78,7 +78,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="ai-workspace flex h-screen bg-background text-foreground overflow-hidden" style={{ height: '100dvh' }}>
+    <div className="ai-workspace flex h-screen bg-white text-neutral-900 overflow-hidden" style={{ height: '100dvh' }}>
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div

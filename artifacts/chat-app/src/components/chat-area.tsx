@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
 import { brandAsset } from "@/lib/brand-assets";
+import { Link } from "wouter";
 
 const MODELS = [
   { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite", badge: "Fast" },
@@ -547,57 +548,49 @@ export function ChatArea({ conversationId, onOpenSidebar, onConversationCreated 
   if (!conversationId) {
     return (
       <div className="flex-1 flex flex-col h-full relative bg-background">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <GeometricBackground opacity={0.6} />
-          <div
-            className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse 76% 74% at 50% 46%, rgba(0,0,0,.008) 15%, rgba(255,255,255,.82) 100%)" }}
-          />
-        </div>
-
-        <div className="relative z-10 flex items-center px-4 pt-safe pt-4 md:hidden" style={{ isolation: 'isolate' }}>
-          <button onClick={onOpenSidebar} className="p-2 -ml-1 rounded-xl hover:bg-muted/60 transition-colors">
-            <Menu className="w-5 h-5 text-foreground/70" />
-          </button>
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center flex-1 text-center px-5 pb-8 pt-5 md:pt-10 overflow-y-auto">
-          <div className="ai-welcome-content w-full max-w-3xl mx-auto">
-            <img src={brandAsset("zei-mark.png")} alt="Zaheen Student.AI" className="w-12 h-12 md:w-14 md:h-14 object-contain mx-auto mb-4" />
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">{t.welcomeSubtitle}</p>
-            <h1 className="text-2xl md:text-4xl font-semibold tracking-tight text-foreground">What would you like to learn today?</h1>
-            <p className="mt-3 mx-auto max-w-xl text-sm md:text-base leading-relaxed text-muted-foreground">{t.welcomeDesc}</p>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Choose your academic level">
-              <span className="mr-1 text-xs font-medium text-muted-foreground">I'm studying at</span>
-              {(["school", "college", "university"] as AcademicContext[]).map((level) => (
-                <button
-                  key={level}
-                  type="button"
-                  aria-pressed={academicContext === level}
-                  onClick={() => setAcademicContext(level)}
-                  className={cn("rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40", academicContext === level ? "border-primary/30 bg-primary text-primary-foreground shadow-sm" : "border-border bg-card/80 text-foreground/70 hover:border-primary/30 hover:bg-primary/5")}
-                >
-                  {level}
-                </button>
-              ))}
+        <header className="relative z-10 flex min-h-16 items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <button onClick={onOpenSidebar} aria-label="Open conversation history" className="rounded-lg p-2 hover:bg-neutral-100 md:hidden">
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="flex min-w-0 items-center gap-2">
+              <h1 className="truncate text-lg font-semibold">ZaheenStudent.ai</h1>
+              <span className="hidden rounded-full border border-neutral-300 px-2 py-0.5 text-xs text-neutral-600 sm:inline">Academic Assistant</span>
             </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <button type="button" onClick={() => setVoiceMode(value => !value)} className="flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-50"><Volume2 className="h-4 w-4" /><span className="hidden sm:inline">{voiceMode ? "Voice On" : "Voice Mode"}</span></button>
+            <label className="sr-only" htmlFor="welcome-academic-context">Academic level</label>
+            <select id="welcome-academic-context" value={academicContext} onChange={event => setAcademicContext(event.target.value as AcademicContext)} className="hidden h-8 rounded-full border border-neutral-300 bg-white px-2 text-xs sm:block"><option value="school">School</option><option value="college">College</option><option value="university">University</option></select>
+            <Link href="/" className="hidden rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-semibold sm:inline-flex">Back to Site</Link>
+          </div>
+        </header>
 
-            <div className="mt-6 grid grid-cols-1 gap-2 text-left sm:grid-cols-2 lg:grid-cols-3">
-              {prompts.map((prompt, i) => (
+        <div className="relative z-10 flex flex-col items-center flex-1 text-center px-5 pb-8 pt-5 md:pt-8 overflow-y-auto">
+          <div className="ai-welcome-content w-full max-w-3xl mx-auto">
+            <h2 className="mb-2 text-left text-xs font-medium text-neutral-600">Suggested academic prompts</h2>
+
+            <div className="mt-2 grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
+              {prompts.slice(0, 4).map((prompt, i) => (
                 <button
                   key={`${academicContext}-${i}`}
                   onClick={() => handlePromptClickNoConv(prompt, i)}
                   disabled={createConversation.isPending}
-                  className="study-prompt group min-h-[92px] rounded-xl border border-border/70 bg-card/90 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                  className="study-prompt group min-h-[92px] rounded-md border border-neutral-300 bg-neutral-50 p-4 text-left transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.12em] text-primary">{["Homework help", "Math & science", "Exam preparation", "English & writing", "Research support", "Explain a concept"][i]}</span>
-                  <span className="block text-xs leading-relaxed text-foreground/75">{prompt}</span>
+                  <span className="mb-1 block text-[13px] font-semibold text-neutral-900">{["English Literature", "Literary Analysis", "Academic Writing", "Research Guidance"][i]}</span>
+                  <span className="block text-sm leading-5 text-neutral-600">{prompt}</span>
                 </button>
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="workspace-compose mt-5 flex items-end gap-2 rounded-2xl border border-border/80 bg-card p-2 pl-4 text-left shadow-lg shadow-primary/5 transition focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/10">
+            <section className="mt-6 rounded-md border border-neutral-400 bg-neutral-50 p-3 text-left" aria-label="Voice-assisted academic interaction">
+              <div className="flex items-center justify-between gap-2 text-xs"><strong>Voice-Assisted Academic Interaction</strong><span className="text-neutral-600">Status: {isRecording ? "Listening" : isTranscribing ? "Processing" : isSpeaking ? "Speaking" : "Ready"}</span></div>
+              <div className="mt-2 grid grid-cols-3 items-center gap-2 text-xs text-neutral-600"><span className="border border-neutral-300 bg-white px-2 py-1 text-center">Voice Input: {isRecording ? "Active" : "Idle"}</span><button type="button" onClick={handleMicToggle} aria-label={isRecording ? "Stop voice input" : "Start voice input"} className={cn("mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-neutral-800 text-white", isRecording && "animate-pulse bg-red-600")}>{isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}</button><span className="border border-neutral-300 bg-white px-2 py-1 text-center">Voice Response: {isSpeaking ? "Speaking" : "Ready"}</span></div>
+              <div className="mt-2 flex flex-wrap justify-center gap-1 border-t border-neutral-300 pt-2"><button type="button" onClick={() => window.speechSynthesis?.pause()} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Pause</button><button type="button" onClick={() => stopSpeaking()} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Repeat</button><button type="button" onClick={() => { const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([""], { type: "text/plain" })); link.download = "zaheen-ai-transcript.txt"; link.click(); window.setTimeout(() => URL.revokeObjectURL(link.href), 1000); }} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Save Transcript</button><button type="button" onClick={() => { stopSpeaking(); if (isRecording) void handleMicToggle(); }} className="border border-neutral-400 bg-white px-2 py-1 text-xs">End Session</button></div>
+            </section>
+
+            <form onSubmit={handleSubmit} className="workspace-compose mt-5 flex items-end gap-2 rounded-full border border-neutral-400 bg-neutral-100 p-2 pl-4 text-left transition focus-within:border-neutral-500">
               <Textarea
                 ref={textareaRef}
                 value={inputValue}
@@ -638,18 +631,16 @@ export function ChatArea({ conversationId, onOpenSidebar, onConversationCreated 
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full relative bg-background">
-      {/* Background contained so overflow-hidden doesn't affect scroll children */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <GeometricBackground opacity={0.3} />
-      </div>
-
+    <div className="flex-1 flex flex-col h-full relative bg-white">
       {/* Top bar — solid bg on mobile so backdrop-blur can't break z-index stacking */}
-      <div className="relative z-20 flex items-center justify-between px-3 md:px-4 py-2 border-b border-border/40 bg-background md:bg-background/80 md:backdrop-blur-sm shrink-0" style={{ isolation: 'isolate' }}>
-        <button onClick={onOpenSidebar} className="md:hidden p-2 -ml-1 rounded-xl hover:bg-muted/60 transition-colors">
-          <Menu className="w-5 h-5 text-foreground/70" />
-        </button>
-        <div className="hidden md:block" />
+      <header className="relative z-20 flex min-h-16 items-center justify-between gap-3 border-b border-neutral-200 bg-white px-3 py-2 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <button onClick={onOpenSidebar} aria-label="Open conversation history" className="-ml-1 rounded-lg p-2 hover:bg-neutral-100 md:hidden">
+            <Menu className="h-5 w-5" />
+          </button>
+          <h1 className="truncate text-lg font-semibold">ZaheenStudent.ai</h1>
+          <span className="hidden rounded-full border border-neutral-300 px-2 py-0.5 text-xs text-neutral-600 sm:inline">Academic Assistant</span>
+        </div>
 
         <div className="flex items-center gap-2">
           <label className="sr-only" htmlFor="academic-context">Academic level</label>
@@ -724,11 +715,12 @@ export function ChatArea({ conversationId, onOpenSidebar, onConversationCreated 
               </>
             )}
           </div>
+          <Link href="/" className="hidden rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-semibold sm:inline-flex">Back to Site</Link>
         </div>
-      </div>
+      </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-3 md:px-8 py-4 md:py-6 z-10" ref={scrollRef} onScroll={handleScroll} style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorY: 'none' }}>
+      <div className="flex-1 overflow-y-auto bg-white px-3 py-4 md:px-8 md:py-6 z-10" ref={scrollRef} onScroll={handleScroll} style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorY: 'none' }}>
         <div className="max-w-2xl mx-auto space-y-5 pb-6">
           {/* Welcome intro */}
           <div className="flex justify-start">
@@ -877,8 +869,14 @@ export function ChatArea({ conversationId, onOpenSidebar, onConversationCreated 
         </button>
       </div>
 
+      <section className="mx-auto mb-2 w-full max-w-2xl border border-neutral-400 bg-neutral-50 p-3 sm:rounded-md" aria-label="Voice-assisted academic interaction">
+        <div className="flex items-center justify-between gap-2 text-xs"><strong>Voice-Assisted Academic Interaction</strong><span className="text-neutral-600">Status: {isRecording ? "Listening" : isTranscribing ? "Processing" : isSpeaking ? "Speaking" : "Ready"}</span></div>
+        <div className="mt-2 grid grid-cols-3 items-center gap-2 text-xs text-neutral-600"><span className="border border-neutral-300 bg-white px-2 py-1 text-center">Voice Input: {isRecording ? "Active" : "Idle"}</span><button type="button" onClick={handleMicToggle} aria-label={isRecording ? "Stop voice input" : "Start voice input"} className={cn("mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-neutral-800 text-white", isRecording && "animate-pulse bg-red-600")}>{isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}</button><span className="border border-neutral-300 bg-white px-2 py-1 text-center">Voice Response: {isSpeaking ? "Speaking" : "Ready"}</span></div>
+        <div className="mt-2 flex flex-wrap justify-center gap-1 border-t border-neutral-300 pt-2"><button type="button" onClick={() => window.speechSynthesis?.pause()} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Pause</button><button type="button" onClick={() => { const latest = [...messages].reverse().find(message => message.role === "assistant"); if (latest) speakText(latest.content); }} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Repeat</button><button type="button" onClick={() => { const transcript = messages.map(message => `${message.role === "user" ? "You" : "ZaheenStudent.ai"}: ${message.content}`).join("\\n\\n"); const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([transcript], { type: "text/plain" })); link.download = "zaheen-ai-transcript.txt"; link.click(); URL.revokeObjectURL(link.href); }} className="border border-neutral-400 bg-white px-2 py-1 text-xs">Save Transcript</button><button type="button" onClick={() => { stopSpeaking(); if (isRecording) void handleMicToggle(); }} className="border border-neutral-400 bg-white px-2 py-1 text-xs">End Session</button></div>
+      </section>
+
       {/* Input */}
-      <div className="relative z-10 px-3 md:px-6 pb-safe pb-4 pt-2 bg-gradient-to-t from-background via-background/98 to-transparent shrink-0">
+      <div className="relative z-10 px-3 md:px-6 pb-safe pb-4 pt-2 bg-white shrink-0">
         <div className="max-w-2xl mx-auto">
           <form
             onSubmit={handleSubmit}

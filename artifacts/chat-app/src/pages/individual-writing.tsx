@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 
 const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
@@ -10,7 +10,7 @@ export default function IndividualWritingPage() {
     { author: "Dr. Kamran Malik (Faculty Reviewer)", date: "Dec 21, 2026", text: "Strong sensory pacing in the opening paragraph. The motif of sound-mapping anchors the narrative effectively." },
     { author: "Bilal Hassan (Student)", date: "Dec 22, 2026", text: "The closing quote stayed with me—really enjoyed the quiet tone throughout." },
   ]);
-  const postComment = (event: React.FormEvent<HTMLFormElement>) => {
+  const postComment = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = comment.trim();
     if (!text) return;

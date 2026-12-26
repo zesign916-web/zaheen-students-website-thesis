@@ -304,7 +304,7 @@ export function Sidebar({ activeId, onSelect, onClose, onCareerMatch }: SidebarP
 
   return (
     <>
-      <div className="w-full bg-sidebar border-r flex flex-col h-full shadow-sm z-10 relative">
+      <div className="ai-sidebar w-full bg-sidebar border-r flex flex-col h-full shadow-sm z-10 relative">
         {/* Brand Header */}
         <div className="px-4 pt-safe pt-4 pb-3 border-b border-sidebar-border/50">
           <div className="flex items-center justify-between mb-3">

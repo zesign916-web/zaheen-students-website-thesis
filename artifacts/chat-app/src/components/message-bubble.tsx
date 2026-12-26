@@ -391,8 +391,8 @@ export function MessageBubble({
                 "px-4 md:px-5 py-3 rounded-2xl leading-relaxed text-sm md:text-base select-text",
                 voiceMode && "ring-1 ring-primary/20 hover:ring-primary/40 transition-shadow",
                 isUser
-                  ? "bg-primary text-primary-foreground rounded-br-sm shadow-sm"
-                  : "bg-card/90 backdrop-blur-sm border shadow-sm rounded-bl-sm",
+                  ? "bg-neutral-100 text-neutral-900 rounded-br-sm"
+                  : "bg-transparent text-neutral-900 rounded-bl-sm",
               )}
             >
               {voiceMode && (
