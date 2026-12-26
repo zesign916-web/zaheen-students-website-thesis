@@ -722,7 +722,7 @@ function LoginScreen({ onBack, onSuccess, t }: {
 export default function LoginPage() {
   const { login } = useAuth();
   const { t, language, setLanguage } = useLanguage();
-  const [screen, setScreen] = useState<Screen>("welcome");
+  const [screen, setScreen] = useState<Screen>("register");
   const [screenDir, setScreenDir] = useState<"fwd" | "bwd">("fwd");
   const [pendingUser, setPendingUser] = useState<unknown>(null);
   const [isGuestLoading, setIsGuestLoading] = useState(false);
@@ -759,14 +759,7 @@ export default function LoginPage() {
   return (
     <>
       <style>{STYLES}</style>
-      <div
-        className="min-h-screen flex items-center justify-center relative overflow-hidden"
-        style={{
-          backgroundImage: "url('/login-bg.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <div className="min-h-screen flex items-center justify-center bg-neutral-50 relative overflow-hidden">
         {isGuestLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-sm">
             <div className="text-sm text-muted-foreground animate-pulse">Starting guest session…</div>
@@ -786,10 +779,7 @@ export default function LoginPage() {
           )}
 
           {screen === "register" && (
-            <StudentRegistration
-              onBack={() => goScreen("login", "bwd")}
-              onSuccess={handleSuccess}
-            />
+            <StudentRegistration onSuccess={handleSuccess} />
           )}
 
           {screen === "login" && (
