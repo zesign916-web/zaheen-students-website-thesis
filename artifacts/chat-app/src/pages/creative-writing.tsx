@@ -9,7 +9,7 @@ const works = [
   { category: "Creative Nonfiction", date: "Dec 15, 2026", title: "A Walk Through the Printing Press", excerpt: "Placeholder nonfiction excerpt documenting local bookbinding traditions.", author: "Mehwish Khan", slug: "a-walk-through-the-printing-press" },
 ];
 const nav = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
-const href = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "Contact Us" ? "/contact" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+const href = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "Contact Us" ? "/contact" : item === "Academic Guidance" ? "/academic-guidance" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
 
 function WireImage({ children, className = "" }: { children: string; className?: string }) {
   return <div className={`wire-img flex items-center justify-center bg-neutral-200 ${className}`}><span className="border border-neutral-400 bg-white px-2 py-1 font-mono text-xs text-neutral-600">{children}</span></div>;

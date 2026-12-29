@@ -330,6 +330,50 @@ html.lang-ur .font-latin {
   .zt-fade:has(.wire-img) h1,
   .zt-fade:has([aria-label="Literary criticism categories"]) h1 { font-size: 3.5rem; line-height: 1.08; }
 }
+
+.zt-fade:has([aria-label="Account access"]) section {
+  border-color: #e5e5e5;
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 34px rgba(0,0,0,.1);
+}
+.zt-fade:has([aria-label="Account access"]) input {
+  min-height: 3.25rem;
+  border-radius: 1rem;
+}
+.zt-fade:has([aria-label="Account access"]) button[type="submit"] {
+  border-radius: 1rem;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+.zt-fade:has([aria-label="Account access"]) [role="tablist"] {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.zt-fade:has([href="/student-portal/submit"]) main > section,
+.zt-fade:has([href="/student-portal/submit"]) main > div > section,
+.zt-fade:has([href="/student-portal/submit"]) main > form {
+  border-color: #e5e5e5;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+.zt-fade:has([href="/student-portal/submit"]) main button,
+.zt-fade:has([href="/student-portal/submit"]) main a[class*="bg-neutral-800"] {
+  border-radius: .9rem;
+  box-shadow: 0 5px 14px rgba(0,0,0,.11);
+}
+.ai-workspace {
+  background: #fafafa;
+}
+.ai-workspace aside {
+  border-right-color: #404040;
+}
+.ai-workspace button,
+.ai-workspace textarea {
+  border-radius: 1rem;
+}
+.ai-workspace article,
+.ai-workspace [class*="rounded-lg"] {
+  border-radius: 1.25rem;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-ambient span, .hero-ambient i { display: none; }

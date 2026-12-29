@@ -10,7 +10,7 @@ const articles = [
 const categoryCounts = [["Literary Essays", "18"], ["Textual Analysis", "14"], ["Book & Literary Reviews", "11"], ["Critical Interpretations", "09"], ["Literary Theory & Research", "12"], ["Academic Articles", "15"]];
 const theories = ["All Periods & Theories", "Postcolonialism", "Modernism", "Feminist Criticism", "Formalism"];
 const navItems = ["Home", "About Us", "Creative Writing", "Literary Criticism", "Academic Guidance", "ZaheenStudent.ai", "Contact Us"];
-const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "Contact Us" ? "/contact" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
+const navHref = (item: string) => item === "Home" ? "/" : item === "About Us" ? "/about" : item === "Creative Writing" ? "/creative-writing" : item === "Literary Criticism" ? "/literary-criticism" : item === "Contact Us" ? "/contact" : item === "Academic Guidance" ? "/academic-guidance" : item === "ZaheenStudent.ai" ? "/AI" : `/#${item.toLowerCase().replaceAll(" ", "-")}`;
 
 export default function LiteraryCriticismPage() {
   const [category, setCategory] = useState("All");
