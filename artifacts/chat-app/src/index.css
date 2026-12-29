@@ -380,9 +380,60 @@ html.lang-ur .font-latin {
 }
 
 /* Maintain existing product color system and typography. */
-:root { --background: 0 0% 100%; }
+:root { --background: 0 0% 100%; --radius: .875rem; }
 .type-once { display: inline-grid; grid-template-columns: minmax(0, 1fr); vertical-align: baseline; }
 .type-once-space, .type-once-visible { grid-area: 1 / 1; }
+
+:root {
+  --surface-shadow: 0 12px 30px rgba(17, 24, 39, .07), 0 2px 6px rgba(17, 24, 39, .04);
+  --surface-shadow-hover: 0 18px 38px rgba(17, 24, 39, .11), 0 4px 10px rgba(17, 24, 39, .05);
+}
+
+html { scroll-behavior: smooth; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { letter-spacing: -.025em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:where(button, a, input, textarea, select, [role="tab"], [role="button"]) {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(.2,.7,.25,1);
+}
+:where(button, a, input, textarea, select, [role="tab"], [role="button"]):focus-visible {
+  outline: 2px solid rgba(30, 30, 30, .72);
+  outline-offset: 3px;
+}
+:where(button:not([class*="rounded-full"]), a[class*="bg-primary"], a[class*="bg-neutral-800"]) { border-radius: .875rem; }
+:where(input, textarea, select) { border-radius: .875rem; }
+:where([role="tab"], [role="tablist"] > button) { border-radius: 999px; }
+:where(article, [role="tabpanel"]) {
+  border-radius: 1.25rem;
+  box-shadow: var(--surface-shadow);
+  transition: transform 220ms cubic-bezier(.2,.7,.25,1), box-shadow 220ms ease, border-color 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(article, [role="tabpanel"]):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--surface-shadow-hover);
+  }
+  :where(button, a):not(:disabled):hover { transform: translateY(-1px); }
+}
+@supports (animation-timeline: view()) {
+  main > section {
+    animation: section-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+}
+@keyframes section-arrive {
+  from { opacity: .65; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main > section { animation: none !important; }
+}
+
 .type-once-space { visibility: hidden; }
 .type-once-visible { min-width: 0; }
 .brand-image-fallback { display: inline-flex; align-items: center; justify-content: center; color: #171717; font-family: var(--app-font-sans); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }

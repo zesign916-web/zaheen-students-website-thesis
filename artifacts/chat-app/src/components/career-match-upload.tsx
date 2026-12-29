@@ -201,7 +201,6 @@ export function CareerMatchUpload() {
           <Briefcase className="w-4 h-4" />
         </div>
         <h2 className="text-base font-bold text-foreground">Career Match</h2>
-        <span className="text-[10px] font-medium bg-violet-500/10 text-violet-500 px-2 py-0.5 rounded-full">AI</span>
       </div>
       <p className="text-xs text-muted-foreground mb-5 pl-[2.625rem]">
         Upload your Academic Records to find the best match for your career!
