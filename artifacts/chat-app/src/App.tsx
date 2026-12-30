@@ -22,6 +22,7 @@ import WritingSubmissionPage from "@/pages/writing-submission";
 import ContactPage from "@/pages/contact";
 import SearchPage from "@/pages/search";
 import AcademicGuidancePage from "@/pages/academic-guidance";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
@@ -109,6 +110,7 @@ function App() {
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
                 <Router />
               </WouterRouter>
+              <ScrollReveal />
               <Toaster />
               {showPreloader && <WebsitePreloader onComplete={finishPreloader} />}
             </AuthProvider>

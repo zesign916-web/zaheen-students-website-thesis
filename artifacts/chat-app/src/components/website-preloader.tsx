@@ -7,8 +7,8 @@ export function WebsitePreloader({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setLeaving(true);
-      window.setTimeout(onComplete, 550);
-    }, 600);
+      window.setTimeout(onComplete, 700);
+    }, 1250);
     return () => window.clearTimeout(timer);
   }, [onComplete]);
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function TypewriterHeading({ text, typingDuration = 3600 }: { text: string; typingDuration?: number }) {
+export function TypewriterHeading({ text, typingDuration = 4800 }: { text: string; typingDuration?: number }) {
   const [visibleLength, setVisibleLength] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
