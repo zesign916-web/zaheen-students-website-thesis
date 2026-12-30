@@ -35,3 +35,31 @@
 /* Drop the mechanical eyebrow labels immediately above page headings. */
 .zt-fade main span:has(+ h1),
 .zt-fade main span:has(+ h2) { display: none; }
+
+.zt-fade:has(#creative-writing) main > section:first-child {
+  background: #17212a;
+  touch-action: manipulation;
+}
+.zt-fade:has(#creative-writing) main > section:first-child .hero-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.zt-fade:has(#creative-writing) main > section:first-child::before { z-index: 1; }
+.zt-fade:has(#creative-writing) main > section:first-child > div {
+  position: relative;
+  z-index: 2;
+  transition: opacity 850ms ease, transform 850ms ease;
+}
+.zt-fade:has(#creative-writing) main > section:first-child.hero-copy-hidden > div {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-fade:has(#creative-writing) main > section:first-child > div { transition-duration: .01ms; }
+}
