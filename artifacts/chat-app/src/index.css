@@ -479,6 +479,112 @@ p { text-wrap: pretty; }
 .hero-button-secondary { text-shadow: 0 1px 1px rgba(0,0,0,.11); }
 .hero-button-primary { text-shadow: 0 1px 1px rgba(0,0,0,.25); }
 
+.zt-fade:has(#creative-writing) main > section:first-child::before {
+  background: linear-gradient(180deg, rgba(12,18,24,.3), rgba(12,18,24,.5)), linear-gradient(90deg, rgba(9,15,21,.22), rgba(9,15,21,.04));
+}
+.zt-fade:has(#creative-writing) main > section:first-child h1 {
+  max-width: 48rem;
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  animation-duration: 2.2s;
+}
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:first-child { display: none; }
+.zt-fade:has(#creative-writing) main > section:first-child > div > .grid.grid-cols-2 { margin-top: clamp(2rem, 5vh, 3.5rem); border-color: transparent; }
+.zt-fade:has(#creative-writing) main > section:first-child > div > .grid.grid-cols-2 > div {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.zt-fade:has(#creative-writing) main > section:first-child > div > .grid.grid-cols-2 > div strong { font-size: 1.5rem; }
+.zt-fade:has(#creative-writing) main > section:first-child > div > .grid.grid-cols-2 > div span { color: #111; }
+.zt-fade:has(#literary-criticism) main > section#literary-criticism {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+.zt-fade:has(#literary-criticism) main > section#literary-criticism h2,
+.zt-fade:has(#literary-criticism) main > section#literary-criticism h3,
+.zt-fade:has(#literary-criticism) main > section#literary-criticism .text-neutral-900 { color: #fff; }
+.zt-fade:has(#literary-criticism) main > section#literary-criticism p,
+.zt-fade:has(#literary-criticism) main > section#literary-criticism span { color: #d4d4d4; }
+.zt-fade:has(#literary-criticism) main > section#literary-criticism article {
+  color: #fff;
+  background: #111;
+  border-color: #3f3f46;
+}
+.zt-fade:has(#literary-criticism) main > section#literary-criticism article a { color: #fff; }
+.zt-fade:has(#literary-criticism) main > section#literary-criticism article .bg-white { background: #262626; color: #fff; border-color: #525252; }
+.zt-fade:has(#literary-criticism) main > section#literary-criticism > div > div:first-child a { background: #fff; color: #000; border-color: #fff; }
+.zt-fade:has(#creative-writing) main > section:last-child {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+.zt-fade:has(#creative-writing) main > section:last-child > div {
+  background: transparent;
+  border-color: #404040;
+  color: #fff;
+}
+.zt-fade:has(#creative-writing) main > section:last-child h2 { color: #fff; }
+.zt-fade:has(#creative-writing) main > section:last-child p,
+.zt-fade:has(#creative-writing) main > section:last-child span { color: #d4d4d4; }
+.zt-fade:has(#creative-writing) main > section:last-child a { border-color: #fff; }
+.zt-fade:has(#creative-writing) main > section:last-child a:first-child { background: #fff; color: #000; }
+.zt-fade footer { background: #000; border-color: #333; color: #fff; }
+.zt-fade footer :where(strong, a, p, span) { color: #e5e5e5; }
+.zt-fade footer a:hover { color: #fff; }
+.zt-fade footer .bg-white { background: #171717; border-color: #444; color: #fff; }
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) {
+  position: relative;
+  display: grid;
+  min-height: 430px;
+  align-items: center;
+  overflow: hidden;
+  border: 0;
+  color: #fff;
+  background: #17212a url("/hero-campus.svg") center 52% / cover no-repeat;
+  isolation: isolate;
+}
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(12,18,24,.62), rgba(12,18,24,.32));
+}
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) > div { display: block; width: 100%; }
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) > div > div:first-child { max-width: 55rem; text-align: left; }
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) .lg\\:col-span-4 { display: none; }
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) h1,
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) p,
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) span { color: #fff; }
+.zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.08; }
+.zt-fade:has(.lg\\:col-span-4) main > section:nth-child(2) { background: #000; color: #fff; }
+.zt-fade:has(.lg\\:col-span-4) main > section:nth-child(2) article { background: #111; border-color: #333; }
+.zt-fade:has(.lg\\:col-span-4) main > section:nth-child(2) :where(h2,p,span) { color: #fff; }
+.zt-fade main > section { position: relative; }
+.zt-fade main > section:not(:last-child)::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 10px;
+  content: "";
+  pointer-events: none;
+  background: rgba(0,0,0,.12);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.zt-fade main > section#literary-criticism::after,
+.zt-fade:has(#creative-writing) main > section:last-child::after { background: rgba(255,255,255,.4); }
+@media (max-width: 639px) {
+  .zt-fade:has(#creative-writing) main > section:first-child h1 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
+  .zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) { min-height: 380px; }
+  .zt-fade:has(.lg\\:col-span-4) main > section:first-child:has(.wire-img) > div > div:first-child { text-align: center; align-items: center; }
+}
+
 .ai-workspace {
   --background: 0 0% 100%;
   --foreground: 0 0% 7%;
