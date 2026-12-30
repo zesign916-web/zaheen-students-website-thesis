@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@rollup/rollup-win32-x64-msvc": "4.60.3",
+    "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/oxide-win32-x64-msvc": "4.3.0"
   }
 }
