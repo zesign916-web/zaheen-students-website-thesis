@@ -29,7 +29,7 @@
   align-items: flex-start;
   max-width: 46rem;
   margin-inline: 0 auto;
-  transform: translateX(-clamp(0px, 3vw, 40px));
+  transform: translateX(-clamp(32px, 8vw, 110px));
 }
 .zt-fade:has(#creative-writing) main > section:first-child h1 {
   max-width: 44rem;
