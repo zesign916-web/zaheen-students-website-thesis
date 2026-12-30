@@ -1,4 +1,27 @@
-/* Home hero: left-align the copy and controls, with a compact and readable type scale. */
+/* Keep the shared header only and hide each page's old duplicate header strip. */
+.zt-fade:has(.site-header) > div.min-h-screen > header:not(.site-header),
+.zt-fade:has(.site-header) > div.min-h-screen > div:first-child:has(+ header) { display: none !important; }
+
+/* The supplied video fills the existing hero background; the existing copy stays above it. */
+.zt-fade:has(#creative-writing) main > section:first-child {
+  background: #17212a;
+}
+.zt-fade:has(#creative-writing) main > section:first-child .hero-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.zt-fade:has(#creative-writing) main > section:first-child::before { z-index: 1; }
+.zt-fade:has(#creative-writing) main > section:first-child > div {
+  position: relative;
+  z-index: 2;
+}
+
 .zt-fade:has(#creative-writing) main > section:first-child > div > div:first-child {
   text-align: left;
 }
@@ -31,4 +54,7 @@
   .zt-fade:has(#creative-writing) main > section:first-child h1 {
     font-size: clamp(2.15rem, 9vw, 3.3rem);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-fade:has(#creative-writing) main > section:first-child > div { animation: none; }
 }

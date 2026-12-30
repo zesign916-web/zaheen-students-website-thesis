@@ -27,7 +27,6 @@ function Wireframe({ className = "" }: { className?: string }) {
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [heroTextVisible, setHeroTextVisible] = useState(true);
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>(".zt-fade:has(#creative-writing) main > section:first-child");
@@ -42,29 +41,8 @@ export default function HomePage() {
     video.preload = "metadata";
     video.setAttribute("aria-hidden", "true");
     hero.prepend(video);
-
-    let lastTap = 0;
-    const handlePointerUp = (event: globalThis.PointerEvent) => {
-      if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select")) return;
-      const now = Date.now();
-      if (now - lastTap < 360) {
-        setHeroTextVisible(visible => !visible);
-        lastTap = 0;
-      } else {
-        lastTap = now;
-      }
-    };
-    hero.addEventListener("pointerup", handlePointerUp);
-    return () => {
-      hero.removeEventListener("pointerup", handlePointerUp);
-      video.remove();
-    };
+    return () => video.remove();
   }, []);
-
-  useEffect(() => {
-    const hero = document.querySelector<HTMLElement>(".zt-fade:has(#creative-writing) main > section:first-child");
-    hero?.classList.toggle("hero-copy-hidden", !heroTextVisible);
-  }, [heroTextVisible]);
 
   return <div className="min-h-screen bg-white text-neutral-900">
     <div className="flex items-center justify-between border-b border-neutral-400 bg-neutral-200 px-6 py-1 text-xs text-neutral-600"><span>Wireframe · Page 01: Homepage (Public)</span><span className="hidden sm:inline">12-Column Responsive Grid</span></div>
