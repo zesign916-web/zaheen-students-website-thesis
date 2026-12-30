@@ -12,3 +12,4 @@
 .site-header .site-services > button:focus,
 .site-header .site-services > button:focus-visible { border: 0 !important; outline: none !important; box-shadow: none !important; filter: none !important; background: transparent !important; transform: none !important; }
 .site-header .site-services > div { box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+.zt-fade:has(.site-header) > div.min-h-screen > footer { display: none !important; }
