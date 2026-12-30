@@ -1,0 +1,13 @@
+import { Link } from "wouter";
+
+export function SiteFooter() {
+  return <footer className="site-footer border-t border-neutral-700 bg-neutral-800 py-12 text-neutral-100">
+    <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-col gap-2"><strong className="text-lg text-white">Zaheen Student</strong><p className="text-sm leading-5 text-neutral-300">An academic digital platform for student creative writing, literary criticism, teacher guidance, and AI-assisted study.</p></div>
+      <div className="flex flex-col gap-1"><strong className="mb-1 text-[13px] text-white">Quick Navigation</strong><Link href="/" className="text-sm text-neutral-300 hover:text-white hover:underline">Home</Link><Link href="/about" className="text-sm text-neutral-300 hover:text-white hover:underline">About Us</Link><Link href="/AI" className="text-sm text-neutral-300 hover:text-white hover:underline">Zaheen Student.ai</Link><Link href="/search" className="text-sm text-neutral-300 hover:text-white hover:underline">Search &amp; Discovery</Link><Link href="/contact" className="text-sm text-neutral-300 hover:text-white hover:underline">Contact Us</Link></div>
+      <div className="flex flex-col gap-1"><strong className="mb-1 text-[13px] text-white">Academic Sections</strong><Link href="/creative-writing" className="text-sm text-neutral-300 hover:text-white hover:underline">Creative Writing</Link><Link href="/literary-criticism" className="text-sm text-neutral-300 hover:text-white hover:underline">Literary Criticism</Link><Link href="/academic-guidance" className="text-sm text-neutral-300 hover:text-white hover:underline">Academic Guidance</Link><Link href="/login" className="text-sm text-neutral-300 hover:text-white hover:underline">Student &amp; Teacher Portals</Link></div>
+      <div className="flex flex-col gap-2"><strong className="text-[13px] text-white">Contact &amp; Social</strong><p className="text-xs text-neutral-300">editorial@zaheenstudent.edu</p><p className="text-xs text-neutral-300">Dept. of Humanities &amp; Literature</p><div className="flex gap-1 pt-1">{["FB", "X", "IG", "LI"].map(item => <span key={item} className="border border-neutral-500 px-1 text-xs text-neutral-200">{item}</span>)}</div></div>
+    </div>
+    <div className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-neutral-600 px-6 pt-4 text-xs text-neutral-400"><span>© 2026 Zaheen Student Academic Platform. All rights reserved.</span><span>Academic Literary &amp; Research Platform</span></div>
+  </footer>;
+}

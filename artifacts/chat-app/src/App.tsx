@@ -27,6 +27,7 @@ import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ function AppRoutes() {
         <Route path="/questions/:section" component={SectionPage} />
         <Route component={NotFound} />
       </Switch>
+      {isPublicSite && <SiteFooter />}
     </div>
   );
 }
