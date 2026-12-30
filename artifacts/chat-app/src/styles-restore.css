@@ -13,3 +13,25 @@
 .site-header .site-services > button:focus-visible { border: 0 !important; outline: none !important; box-shadow: none !important; filter: none !important; background: transparent !important; transform: none !important; }
 .site-header .site-services > div { box-shadow: 0 10px 28px rgba(0,0,0,.12); }
 .zt-fade:has(.site-header) > div.min-h-screen > footer { display: none !important; }
+
+/* Round remaining public and section-page controls and visual placeholders. */
+.zt-fade button:not([class*="rounded-full"]),
+.zt-fade main a[class*="border"],
+.zt-fade main input,
+.zt-fade main select,
+.zt-fade main textarea,
+.zt-fade .wire-img,
+.zt-fade main [class*="border-dashed"] { border-radius: .9rem; }
+.zt-fade main button[role="tab"] { border-radius: 999px; }
+
+@media (max-width: 639px) {
+  .zt-fade:has(.site-header) main h1 { font-size: clamp(1.75rem, 7vw, 2.35rem); line-height: 1.12; }
+  .zt-fade:has(.site-header) main h2 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); line-height: 1.2; }
+  .zt-fade:has(.site-header) main p { font-size: .925rem; line-height: 1.55; }
+  .zt-fade:has(.site-header) main a,
+  .zt-fade:has(.site-header) main button { font-size: .875rem; }
+}
+
+/* Drop the mechanical eyebrow labels immediately above page headings. */
+.zt-fade main span:has(+ h1),
+.zt-fade main span:has(+ h2) { display: none; }

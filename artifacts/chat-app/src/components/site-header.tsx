@@ -30,7 +30,7 @@ export function SiteHeader() {
         <Link href="/contact" className={`text-sm font-semibold ${location === "/contact" ? "text-neutral-950" : "text-neutral-600 hover:text-neutral-950"}`}>Contact Us</Link>
       </nav>
       <div className="flex items-center gap-2">
-        <Link href="/login" className="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700">Login / Register</Link>
+        <Link href="/login" className="hidden rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 lg:inline-flex">Login / Register</Link>
         <button type="button" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)} className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-neutral-800 lg:hidden">☰</button>
       </div>
     </div>
@@ -39,6 +39,7 @@ export function SiteHeader() {
       <Link href="/about" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold">About Us</Link>
       <details className="rounded-lg px-3 py-2"><summary className="cursor-pointer text-sm font-semibold">Services</summary><div className="mt-2 flex flex-col gap-1 border-l border-stone-200 pl-3">{services.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 text-sm text-neutral-600">{label}</Link>)}</div></details>
       <Link href="/contact" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold">Contact Us</Link>
+      <Link href="/login" onClick={() => setOpen(false)} className="mt-2 rounded-lg bg-neutral-900 px-3 py-2.5 text-sm font-semibold text-white">Login / Register</Link>
     </nav>}
   </header>;
 }
