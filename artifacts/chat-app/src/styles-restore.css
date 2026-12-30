@@ -1,65 +1,34 @@
-/* Home hero: remove the white CTA and keep Zaheen AI as text only. */
-.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(2) { display: none; }
-.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(3) { display: inline-flex; padding: 1rem; color: #fff; background: transparent; border: 0; box-shadow: none; text-decoration: underline; }
-
-/* Keep only the universal site header, removing page-level duplicates and wireframe bars. */
-.zt-fade:has(.site-header) > div.min-h-screen > header:not(.site-header),
-.zt-fade:has(.site-header) > div.min-h-screen > div:first-child:has(+ header) { display: none !important; }
-
-/* Services is a plain dropdown trigger, not a raised button. */
-.site-header .site-services > button,
-.site-header .site-services > button:hover,
-.site-header .site-services > button:focus,
-.site-header .site-services > button:focus-visible { border: 0 !important; outline: none !important; box-shadow: none !important; filter: none !important; background: transparent !important; transform: none !important; }
-.site-header .site-services > div { box-shadow: 0 10px 28px rgba(0,0,0,.12); }
-.zt-fade:has(.site-header) > div.min-h-screen > footer { display: none !important; }
-
-/* Round remaining public and section-page controls and visual placeholders. */
-.zt-fade button:not([class*="rounded-full"]),
-.zt-fade main a[class*="border"],
-.zt-fade main input,
-.zt-fade main select,
-.zt-fade main textarea,
-.zt-fade .wire-img,
-.zt-fade main [class*="border-dashed"] { border-radius: .9rem; }
-.zt-fade main button[role="tab"] { border-radius: 999px; }
-
+/* Home hero: left-align the copy and controls, with a compact and readable type scale. */
+.zt-fade:has(#creative-writing) main > section:first-child > div > div:first-child {
+  text-align: left;
+}
+.zt-fade:has(#creative-writing) main > section:first-child > div > div:first-child > div:first-child {
+  align-items: flex-start;
+  max-width: 46rem;
+  margin-inline: 0 auto;
+}
+.zt-fade:has(#creative-writing) main > section:first-child h1 {
+  max-width: 44rem;
+  margin-inline: 0;
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 1.08;
+  text-shadow: 0 2px 5px rgba(0,0,0,.65), 0 5px 22px rgba(0,0,0,.6);
+}
+.zt-fade:has(#creative-writing) main > section:first-child p {
+  color: #fff;
+  font-size: clamp(.95rem, 1.35vw, 1.1rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 4px rgba(0,0,0,.85), 0 2px 12px rgba(0,0,0,.65);
+}
+.zt-fade:has(#creative-writing) main > section:first-child .flex.max-w-prose {
+  max-width: 39rem;
+  margin-inline: 0;
+}
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 {
+  justify-content: flex-start;
+}
 @media (max-width: 639px) {
-  .zt-fade:has(.site-header) main h1 { font-size: clamp(1.75rem, 7vw, 2.35rem); line-height: 1.12; }
-  .zt-fade:has(.site-header) main h2 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); line-height: 1.2; }
-  .zt-fade:has(.site-header) main p { font-size: .925rem; line-height: 1.55; }
-  .zt-fade:has(.site-header) main a,
-  .zt-fade:has(.site-header) main button { font-size: .875rem; }
-}
-
-/* Drop the mechanical eyebrow labels immediately above page headings. */
-.zt-fade main span:has(+ h1),
-.zt-fade main span:has(+ h2) { display: none; }
-
-.zt-fade:has(#creative-writing) main > section:first-child {
-  background: #17212a;
-  touch-action: manipulation;
-}
-.zt-fade:has(#creative-writing) main > section:first-child .hero-video {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.zt-fade:has(#creative-writing) main > section:first-child::before { z-index: 1; }
-.zt-fade:has(#creative-writing) main > section:first-child > div {
-  position: relative;
-  z-index: 2;
-  transition: opacity 850ms ease, transform 850ms ease;
-}
-.zt-fade:has(#creative-writing) main > section:first-child.hero-copy-hidden > div {
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .zt-fade:has(#creative-writing) main > section:first-child > div { transition-duration: .01ms; }
+  .zt-fade:has(#creative-writing) main > section:first-child h1 {
+    font-size: clamp(2.15rem, 9vw, 3.3rem);
+  }
 }
