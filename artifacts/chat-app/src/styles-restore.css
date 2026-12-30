@@ -33,7 +33,7 @@
 .zt-fade:has(#creative-writing) main > section:first-child h1 {
   max-width: 44rem;
   margin-inline: 0;
-  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
   line-height: 1.08;
   text-shadow: 0 2px 5px rgba(0,0,0,.65), 0 5px 22px rgba(0,0,0,.6);
 }
@@ -47,12 +47,23 @@
   max-width: 39rem;
   margin-inline: 0;
 }
+.zt-fade:has(#creative-writing) main > section:first-child .flex.max-w-prose > p:nth-child(2),
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(2),
+.zt-fade:has(#creative-writing) main > section:first-child > div > div > div:nth-child(2) {
+  display: none !important;
+}
 .zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 {
   justify-content: flex-start;
 }
+
+/* Hide legacy page-level footers so the shared footer is the only one shown. */
+.zt-fade:has(.site-footer) footer:not(.site-footer) {
+  display: none !important;
+}
+
 @media (max-width: 639px) {
   .zt-fade:has(#creative-writing) main > section:first-child h1 {
-    font-size: clamp(2.15rem, 9vw, 3.3rem);
+    font-size: clamp(2rem, 8vw, 2.8rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {
