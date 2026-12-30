@@ -5,16 +5,24 @@ export function ScrollReveal() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || !("IntersectionObserver" in window)) return;
 
-    const selector = "main section, main article, main aside, main h1, main h2, main p, main figure";
-    const observed = new WeakSet<Element>();
-    const reveal = (root: ParentNode) => {
-      root.querySelectorAll(selector).forEach(element => {
-        if (observed.has(element)) return;
-        observed.add(element);
-        element.classList.add("scroll-reveal");
-        observer.observe(element);
-      });
-    };
+    const hero = document.querySelector<HTMLElement>(
+      ".zt-fade:has(#creative-writing) main > section:first-child h1",
+    );
+    let typingTimer = 0;
+    if (hero) {
+      const text = hero.getAttribute("aria-label") ?? hero.textContent?.trim() ?? "";
+      if (text) {
+        hero.setAttribute("aria-label", text);
+        hero.textContent = "";
+        let index = 0;
+        typingTimer = window.setInterval(() => {
+          index += 1;
+          hero.textContent = text.slice(0, index);
+          if (index >= text.length) window.clearInterval(typingTimer);
+        }, 34);
+      }
+    }
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -23,23 +31,16 @@ export function ScrollReveal() {
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -48px 0px" });
 
-    reveal(document);
-    const mutationObserver = new MutationObserver(records => {
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node instanceof HTMLElement) {
-          if (node.matches(selector)) {
-            node.classList.add("scroll-reveal");
-            observed.add(node);
-            observer.observe(node);
-          }
-          reveal(node);
-        }
-      }));
+    document.querySelectorAll(
+      "main > section, main section article, main section aside, main h1, main h2, main p, main figure, main .wire-img",
+    ).forEach(element => {
+      element.classList.add("scroll-reveal");
+      observer.observe(element);
     });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
     return () => {
+      window.clearInterval(typingTimer);
       observer.disconnect();
-      mutationObserver.disconnect();
     };
   }, []);
 

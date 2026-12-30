@@ -5,11 +5,24 @@ export function WebsitePreloader({ onComplete }: { onComplete: () => void }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setLeaving(true);
-      window.setTimeout(onComplete, 700);
-    }, 1250);
-    return () => window.clearTimeout(timer);
+    let finishTimer = 0;
+    const startExit = () => {
+      finishTimer = window.setTimeout(() => {
+        setLeaving(true);
+        finishTimer = window.setTimeout(onComplete, 520);
+      }, 240);
+    };
+
+    if (document.readyState === "complete") {
+      startExit();
+    } else {
+      window.addEventListener("load", startExit, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("load", startExit);
+      window.clearTimeout(finishTimer);
+    };
   }, [onComplete]);
 
   return (
