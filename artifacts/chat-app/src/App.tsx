@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WebsitePreloader } from "@/components/website-preloader";
@@ -42,9 +42,37 @@ function AuthCallback() {
     const params = new URLSearchParams(window.location.search);
     const next = params.get("next");
     const target = next?.startsWith("/") && !next.startsWith("//") ? next : "/student-portal";
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    if (params.get("type") === "recovery" || hashParams.get("type") === "recovery") {
+      setLocation(`/reset-password?next=${encodeURIComponent(target)}`);
+      return;
+    }
     void supabase.auth.getSession().then(({ data }) => setLocation(data.session ? target : "/login"));
   }, [setLocation]);
   return <Preloader />;
+}
+
+function PasswordRecovery() {
+  const [, setLocation] = useLocation();
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setSaving(true);
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) { setError(updateError.message); return; }
+      const next = new URLSearchParams(window.location.search).get("next");
+      setLocation(next?.startsWith("/") && !next.startsWith("//") ? next : "/student-portal");
+    } catch {
+      setError("Password update failed. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+  return <main className="flex min-h-screen items-center justify-center bg-neutral-50 p-4"><form onSubmit={submit} className="w-full max-w-md space-y-4 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm"><h1 className="text-xl font-semibold">Choose a new password</h1><label className="block text-sm font-medium">New password<input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1 block h-11 w-full rounded-xl border border-neutral-300 px-4" /></label>{error && <p role="alert" className="text-sm text-red-700">{error}</p>}<button disabled={saving} className="w-full rounded-xl bg-neutral-900 py-3 text-sm font-semibold text-white disabled:opacity-60">{saving ? "Saving…" : "Update password"}</button></form></main>;
 }
 
 function AppRoutes() {
@@ -66,6 +94,7 @@ function AppRoutes() {
         <Route path="/student-portal" component={StudentDashboardPage} />
         <Route path="/student-portal/submit" component={WritingSubmissionPage} />
         <Route path="/auth/callback" component={AuthCallback} />
+        <Route path="/reset-password" component={PasswordRecovery} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
         <Route path="/questions" component={QuestionsHubPage} />
         <Route path="/questions/:section" component={SectionPage} />
@@ -89,6 +118,10 @@ function Router() {
     return user ? <AppRoutes /> : <LoginPage />;
   }
   if (location === "/auth/callback") return <AppRoutes />;
+  if (location === "/reset-password") {
+    if (isLoading) return <Preloader />;
+    return user ? <AppRoutes /> : <LoginPage />;
+  }
 
   if (location === "/student-portal" || location.startsWith("/student-portal/")) {
     if (isLoading) return <Preloader />;

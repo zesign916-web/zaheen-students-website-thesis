@@ -64,11 +64,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         return;
       }
-      const resolved = await loadAuthUser(authUser);
-      if (active && currentVersion === authVersion) {
-        setCurrentUser(resolved, setUser);
-        setIsLoading(false);
-        void supabase.rpc("touch_user_activity");
+      try {
+        const resolved = await loadAuthUser(authUser);
+        if (active && currentVersion === authVersion) {
+          setCurrentUser(resolved, setUser);
+          setIsLoading(false);
+          void supabase.rpc("touch_user_activity");
+        }
+      } catch {
+        if (active && currentVersion === authVersion) {
+          setCurrentUser({
+            id: authUser.id,
+            name: String(authUser.user_metadata?.full_name || authUser.email?.split("@")[0] || "Student"),
+            email: authUser.email || "",
+            phone: authUser.user_metadata?.phone_number || null,
+            createdAt: authUser.created_at,
+            authProvider: "supabase",
+            isGuest: false,
+          }, setUser);
+          setIsLoading(false);
+        }
       }
     };
 
