@@ -26,6 +26,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { OnboardingOverlay } from "@/components/onboarding-overlay";
 import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
+import { SiteHeader } from "@/components/site-header";
 
 const queryClient = new QueryClient();
 
@@ -35,8 +36,10 @@ function ChatRoute() {
 
 function AppRoutes() {
   const [location] = useLocation();
+  const isPublicSite = ["/", "/about", "/creative-writing", "/literary-criticism", "/academic-guidance", "/contact", "/search"].includes(location) || location.startsWith("/creative-writing/");
   return (
     <div key={location} className="zt-fade" style={{ minHeight: "100vh" }}>
+      {isPublicSite && <SiteHeader />}
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/about" component={AboutPage} />
