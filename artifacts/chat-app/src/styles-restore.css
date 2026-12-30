@@ -1,12 +1,11 @@
-/* Sitewide footer uses the same charcoal design and contrast as the homepage. */
-.zt-fade:has(.site-header) > div.min-h-screen > header:not(.site-header),
-.zt-fade:has(.site-header) > div.min-h-screen > footer { display: none; }
-.zt-fade:has(.site-header) > div.min-h-screen > div:first-child:has(+ header) { display: none; }
-.site-header .site-services > button { border: 0 !important; outline: 0; box-shadow: none !important; }
-.site-header .site-services > button:hover { transform: none !important; }
-.site-header .site-services > div { border-radius: .85rem; }
-.site-footer { color: #f4f3f0; background: #262626; border-color: #3a3a3a; }
-.site-footer > div:last-child { border-color: #494949; }
-.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(3) { display: none; }
-.zt-fade:has([aria-label="Literary criticism categories"]) main > section:last-of-type,
-.zt-fade:has([aria-label="Literary criticism categories"]) main > section:last-of-type * { color: #171717 !important; }
+/* Home hero: keep Explore Writing and use a text-only Zaheen AI link beside it. */
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(2) { display: none; }
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(3) {
+  display: inline-flex;
+  padding: 1rem;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-decoration: underline;
+}
