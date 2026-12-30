@@ -508,6 +508,25 @@ p { text-wrap: pretty; }
   --ring: 0 0% 95%;
 }
 
+@keyframes route-section-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.zt-fade main > section {
+  animation: route-section-in 720ms cubic-bezier(.2,.75,.25,1) both;
+}
+.zt-fade main > section:nth-of-type(2) { animation-delay: 90ms; }
+.zt-fade main > section:nth-of-type(3) { animation-delay: 160ms; }
+.zt-fade main > section:nth-of-type(4) { animation-delay: 230ms; }
+.zt-fade main > section:nth-of-type(5) { animation-delay: 300ms; }
+@media (hover: hover) and (pointer: fine) {
+  :where(button, a):not(:disabled):hover { transform: translateY(-2px) scale(1.02); }
+  :where(article, [role="tabpanel"]):hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-fade main > section { animation: none !important; }
+}
+
 .ai-workspace .ai-sidebar {
   --foreground: 0 0% 96%;
   --sidebar: 0 0% 14%;
