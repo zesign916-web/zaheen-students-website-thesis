@@ -1,3 +1,44 @@
-[class*="violet-"]{color:#18181b!important;background-color:#f4f4f5!important;border-color:#d4d4d8!important}
-[class*="blue-"],[class*="emerald-"],[class*="amber-"]{color:#3f3f46!important;border-color:#e4e4e7!important}
-[class*="bg-blue-"],[class*="bg-emerald-"],[class*="bg-amber-"]{background-color:#f4f4f5!important}
+/* Consistent public-page cleanup and editorial palette. */
+.zt-fade > div.min-h-screen > div:first-child:has(+ header) { display: none; }
+.zt-fade:has(#creative-writing) header,
+.zt-fade:has(.wire-img) header,
+.zt-fade:has([aria-label="Literary criticism categories"]) header {
+  background: rgba(255,255,255,.97);
+  border-color: #e7e4de;
+  box-shadow: 0 5px 18px rgba(40,34,25,.06);
+}
+.zt-fade:has(#creative-writing) header a[aria-label="Zaheen Student home"] > span:first-child,
+.zt-fade:has(.wire-img) header a[aria-label="Zaheen Student home"] > span:first-child,
+.zt-fade:has([aria-label="Literary criticism categories"]) header a[aria-label="Zaheen Student home"] > span:first-child {
+  overflow: hidden;
+  color: transparent;
+  border: 0;
+  background: #fff url("/zei-mark.png") center / contain no-repeat;
+}
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(2) {
+  color: #fff;
+  background: rgba(34, 34, 34, .62);
+  border-color: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(8px);
+}
+.zt-fade:has(#creative-writing) main > section:first-child .flex.flex-wrap.items-center.gap-3 > a:nth-child(2):hover { background: rgba(34, 34, 34, .82); }
+.zt-fade:has(#creative-writing) main > section:last-of-type .flex.flex-wrap.justify-center > a:nth-child(2) { display: none; }
+.zt-fade:has(#creative-writing) header a[href="/search"] { display: none; }
+.zt-fade:has(#creative-writing) footer,
+.zt-fade:has(.wire-img) footer,
+.zt-fade:has([aria-label="Literary criticism categories"]) footer { background: #f4f3f0; border-color: #e5e2dc; }
+.zt-fade:has(#creative-writing) footer > div:last-child > span:last-child,
+.zt-fade:has(.wire-img) footer span:last-child,
+.zt-fade:has([aria-label="Literary criticism categories"]) footer span:last-child { display: none; }
+.zt-fade:has(#creative-writing) main > section:not(:first-child),
+.zt-fade:has(.wire-img):not(:has(#creative-writing)) main > section,
+.zt-fade:has([aria-label="Literary criticism categories"]) main > section { background-color: #f7f6f3; color: #242424; }
+.zt-fade:has(#creative-writing) main > section#literary-criticism { background: #242424; color: #fff; }
+.zt-fade:has(#creative-writing) main > section#literary-criticism p,
+.zt-fade:has(#creative-writing) main > section#literary-criticism span { color: #dedbd5; }
+.zt-fade:has(#creative-writing) main > section#literary-criticism article { background: #302f2d; border-color: #4b4945; }
+.zt-fade:has(#creative-writing) main > section#literary-criticism article h3,
+.zt-fade:has(#creative-writing) main > section#literary-criticism article a { color: #fff; }
+@media (max-width: 1279px) {
+  .zt-fade:has(#creative-writing) header nav[aria-label="Mobile Navigation"] { background: #f7f6f3; }
+}
