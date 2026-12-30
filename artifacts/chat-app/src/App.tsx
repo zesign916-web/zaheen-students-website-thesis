@@ -54,7 +54,6 @@ function AppRoutes() {
         <Route path="/questions/:section" component={SectionPage} />
         <Route component={NotFound} />
       </Switch>
-      <ScrollReveal />
     </div>
   );
 }
@@ -80,6 +79,7 @@ function Router() {
     return <Preloader />;
   }
 
+  // Determine which top-level "page" is active so we can key the transition
   const pageKey = !user
     ? "login"
     : !user.birthday && !onboardingDone
@@ -110,6 +110,7 @@ function App() {
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
                 <Router />
               </WouterRouter>
+              <ScrollReveal />
               <Toaster />
               {showPreloader && <WebsitePreloader onComplete={finishPreloader} />}
             </AuthProvider>
