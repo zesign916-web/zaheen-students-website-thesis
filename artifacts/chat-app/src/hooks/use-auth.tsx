@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { setCustomHeadersGetter } from "@workspace/api-client-react";
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface AuthUser {
   id: string;
@@ -27,67 +29,68 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
-const STORAGE_KEY = "zei_user";
+
+function setCurrentUser(user: AuthUser | null, setUser: (value: AuthUser | null) => void) {
+  setCustomHeadersGetter(user ? () => ({ "x-user-id": user.id }) : null);
+  setUser(user);
+}
+
+async function loadAuthUser(authUser: User): Promise<AuthUser> {
+  const { data } = await supabase.from("profiles").select("full_name, email, phone_number, created_at").eq("id", authUser.id).maybeSingle();
+  return {
+    id: authUser.id,
+    name: data?.full_name || String(authUser.user_metadata?.full_name || authUser.email?.split("@")[0] || "Student"),
+    email: data?.email || authUser.email || "",
+    phone: data?.phone_number || authUser.user_metadata?.phone_number || null,
+    createdAt: data?.created_at || authUser.created_at,
+    authProvider: "supabase",
+    isGuest: false,
+  };
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const applyUser = (u: AuthUser | null) => {
-    if (u) {
-      setCustomHeadersGetter(() => ({ "x-user-id": u.id }));
-    } else {
-      setCustomHeadersGetter(null);
-    }
-    setUser(u);
-  };
-
   useEffect(() => {
-    let storedUser: AuthUser | null = null;
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        storedUser = JSON.parse(stored);
-        applyUser(storedUser);
+    let active = true;
+    let authVersion = 0;
+    const resolveSession = async (authUser: User | null) => {
+      const currentVersion = ++authVersion;
+      if (!authUser) {
+        if (active && currentVersion === authVersion) {
+          setCurrentUser(null, setUser);
+          setIsLoading(false);
+        }
+        return;
       }
-    } catch {
-      try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    }
-    setIsLoading(false);
+      const resolved = await loadAuthUser(authUser);
+      if (active && currentVersion === authVersion) {
+        setCurrentUser(resolved, setUser);
+        setIsLoading(false);
+        void supabase.rpc("touch_user_activity");
+      }
+    };
 
-    if (storedUser) {
-      fetch("/api/auth/me", {
-        headers: { "x-user-id": storedUser.id },
-      }).then(async (res) => {
-        if (!res.ok) return;
-        const fresh: AuthUser = await res.json();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-        applyUser(fresh);
-      }).catch(() => {
-        // Network error — use cached data
-      });
-    }
+    void supabase.auth.getSession().then(({ data }) => resolveSession(data.session?.user ?? null));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoading(true);
+      queueMicrotask(() => { void resolveSession(session?.user ?? null); });
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
-  const login = (u: AuthUser) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
-    applyUser(u);
-  };
+  const login = (nextUser: AuthUser) => setCurrentUser(nextUser, setUser);
+  const logout = () => { void supabase.auth.signOut(); };
 
-  const logout = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    applyUser(null);
-  };
-
-  return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, login, logout, isLoading }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("useAuth must be used within AuthProvider");
+  return context;
 }

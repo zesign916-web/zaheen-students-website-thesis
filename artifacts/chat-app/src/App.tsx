@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WebsitePreloader } from "@/components/website-preloader";
@@ -28,11 +28,23 @@ import { Preloader } from "@/components/preloader";
 import { ChatErrorBoundary } from "@/components/chat-error-boundary";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { supabase } from "@/integrations/supabase/client";
 
 const queryClient = new QueryClient();
 
 function ChatRoute() {
   return <ChatErrorBoundary><ChatPage /></ChatErrorBoundary>;
+}
+
+function AuthCallback() {
+  const [, setLocation] = useLocation();
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get("next");
+    const target = next?.startsWith("/") && !next.startsWith("//") ? next : "/student-portal";
+    void supabase.auth.getSession().then(({ data }) => setLocation(data.session ? target : "/login"));
+  }, [setLocation]);
+  return <Preloader />;
 }
 
 function AppRoutes() {
@@ -53,6 +65,7 @@ function AppRoutes() {
         <Route path="/academic-guidance" component={AcademicGuidancePage} />
         <Route path="/student-portal" component={StudentDashboardPage} />
         <Route path="/student-portal/submit" component={WritingSubmissionPage} />
+        <Route path="/auth/callback" component={AuthCallback} />
         <Route path={/^\/ai$/i} component={ChatRoute} />
         <Route path="/questions" component={QuestionsHubPage} />
         <Route path="/questions/:section" component={SectionPage} />
@@ -71,6 +84,12 @@ function Router() {
     catch { return false; }
   });
 
+  if (location.toLowerCase() === "/ai") {
+    if (isLoading) return <Preloader />;
+    return user ? <AppRoutes /> : <LoginPage />;
+  }
+  if (location === "/auth/callback") return <AppRoutes />;
+
   if (location === "/student-portal" || location.startsWith("/student-portal/")) {
     if (isLoading) return <Preloader />;
     return user ? <AppRoutes /> : <LoginPage />;
@@ -80,23 +99,13 @@ function Router() {
     return <AppRoutes />;
   }
 
-  if (isLoading) {
-    return <Preloader />;
-  }
+  if (isLoading) return <Preloader />;
 
-  // Determine which top-level "page" is active so we can key the transition
-  const pageKey = !user
-    ? "login"
-    : !user.birthday && !onboardingDone
-      ? "onboarding"
-      : "app";
-
+  const pageKey = !user ? "login" : !user.birthday && !onboardingDone ? "onboarding" : "app";
   return (
     <div key={pageKey} className="zt-page" style={{ minHeight: "100vh" }}>
       {pageKey === "login" && <LoginPage />}
-      {pageKey === "onboarding" && (
-        <OnboardingOverlay onDone={() => setOnboardingDone(true)} />
-      )}
+      {pageKey === "onboarding" && <OnboardingOverlay onDone={() => setOnboardingDone(true)} />}
       {pageKey === "app" && <AppRoutes />}
     </div>
   );
